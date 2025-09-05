@@ -1,0 +1,47 @@
+[project]
+name = "word2pdf"
+version = "1.0.0"
+description = "批量将Word文档转换为PDF并生成书签的工具"
+authors = [
+    {name = "Author", email = "author@example.com"}
+]
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "python-docx>=1.1.0",
+    "PyPDF2>=3.0.1",
+    "tqdm>=4.66.0",
+]
+
+[project.scripts]
+word2pdf = "word2pdf.main:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+
+[tool.black]
+line-length = 88
+target-version = ['py312']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | _build
+  | buck-out
+  | build
+  | dist
+)/
+'''
